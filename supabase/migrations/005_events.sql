@@ -1,0 +1,22 @@
+CREATE TABLE events (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  name TEXT NOT NULL,
+  slug TEXT UNIQUE NOT NULL,
+  description TEXT NOT NULL,
+  destination_id UUID REFERENCES destinations(id),
+  venue TEXT,
+  start_date DATE,
+  end_date DATE,
+  month TEXT,
+  is_recurring BOOLEAN DEFAULT false,
+  category TEXT,
+  highlights TEXT[],
+  hero_image TEXT,
+  gallery TEXT[],
+  meta_title TEXT,
+  meta_description TEXT,
+  is_featured BOOLEAN DEFAULT false,
+  is_published BOOLEAN DEFAULT true,
+  created_at TIMESTAMPTZ DEFAULT now(),
+  updated_at TIMESTAMPTZ DEFAULT now()
+);
