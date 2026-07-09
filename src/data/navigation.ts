@@ -2,7 +2,7 @@ export const NAV_LINKS = [
   { label: "Destinations", href: "/chhattisgarh" },
   { label: "Packages", href: "/packages" },
   { label: "Hotels", href: "/hotels" },
-  { label: "Experiences", href: "/experiences" },
+  { label: "Experiences", href: "/events" },
   { label: "Blog", href: "/blog" },
   { label: "AI Planner", href: "/ai-planner" },
 ];

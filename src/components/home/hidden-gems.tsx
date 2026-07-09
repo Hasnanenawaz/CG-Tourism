@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/ui/reveal";
 import type { Destination } from "@/lib/types";
 
 interface HiddenGemsProps {
@@ -13,8 +14,8 @@ export function HiddenGems({ destinations }: HiddenGemsProps) {
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <p className="text-[#b9544d] text-sm font-medium tracking-widest uppercase mb-2">
+        <Reveal className="text-center mb-14">
+          <p className="text-[#b9544d] text-sm font-accent font-medium tracking-widest uppercase mb-2">
             Off the Beaten Path
           </p>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1a3d2b]">
@@ -24,33 +25,34 @@ export function HiddenGems({ destinations }: HiddenGemsProps) {
           <p className="text-gray-500 mt-3 max-w-xl mx-auto">
             Discover destinations most travelers never find - ancient ruins, secret waterfalls, and untouched wilderness.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {destinations.slice(0, 3).map((dest, i) => (
-            <Link
-              key={dest.id}
-              href={`/chhattisgarh/${dest.slug}`}
-              className={`group relative rounded-3xl overflow-hidden ${i === 0 ? "md:row-span-2 min-h-[500px]" : "min-h-56"}`}
-            >
-              <Image
-                src={dest.hero_image ?? "/images/placeholder.jpg"}
-                alt={dest.name}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 33vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <h3 className="text-white font-serif text-2xl font-bold mb-1">{dest.name}</h3>
-                {dest.tagline && (
-                  <p className="text-white/70 text-sm mb-3">{dest.tagline}</p>
-                )}
-                <span className="inline-flex items-center gap-1 text-[#c9756f] text-sm font-medium group-hover:gap-2 transition-all">
-                  Discover More <ArrowRight size={14} />
-                </span>
-              </div>
-            </Link>
+            <Reveal key={dest.id} delay={i * 100} className={i === 0 ? "md:row-span-2 min-h-[500px]" : "min-h-56"}>
+              <Link
+                href={`/chhattisgarh/${dest.slug}`}
+                className="group relative block h-full rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow duration-500"
+              >
+                <Image
+                  src={dest.hero_image ?? "/images/placeholder.jpg"}
+                  alt={dest.name}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <h3 className="text-white font-serif text-2xl font-bold mb-1">{dest.name}</h3>
+                  {dest.tagline && (
+                    <p className="text-white/70 text-sm mb-3">{dest.tagline}</p>
+                  )}
+                  <span className="inline-flex items-center gap-1 text-[#c9756f] text-sm font-medium group-hover:gap-2 transition-all">
+                    Discover More <ArrowRight size={14} />
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Clock, User } from "lucide-react";
 import { formatDate } from "@/lib/utils";
+import { Reveal } from "@/components/ui/reveal";
 import type { Blog } from "@/lib/types";
 
 interface FeaturedBlogsProps {
@@ -14,9 +15,9 @@ export function FeaturedBlogs({ blogs }: FeaturedBlogsProps) {
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between mb-12">
+        <Reveal className="flex items-end justify-between mb-12">
           <div>
-            <p className="text-[#b9544d] text-sm font-medium tracking-widest uppercase mb-2">
+            <p className="text-[#b9544d] text-sm font-accent font-medium tracking-widest uppercase mb-2">
               Travel Stories
             </p>
             <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1a3d2b]">
@@ -30,14 +31,14 @@ export function FeaturedBlogs({ blogs }: FeaturedBlogsProps) {
           >
             All Articles <ArrowRight size={16} />
           </Link>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {blogs.slice(0, 3).map((blog, index) => (
+            <Reveal key={blog.id} delay={index * 100} className={index === 0 ? "sm:col-span-2 lg:col-span-1" : ""}>
             <Link
-              key={blog.id}
               href={`/blog/${blog.slug}`}
-              className={`group ${index === 0 ? "sm:col-span-2 lg:col-span-1" : ""}`}
+              className="group block"
             >
               <div className="relative h-52 sm:h-60 rounded-2xl overflow-hidden mb-4">
                 <Image
@@ -69,6 +70,7 @@ export function FeaturedBlogs({ blogs }: FeaturedBlogsProps) {
                 )}
               </div>
             </Link>
+            </Reveal>
           ))}
         </div>
       </div>

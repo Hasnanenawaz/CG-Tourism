@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import { formatDate } from "@/lib/utils";
+import { Reveal } from "@/components/ui/reveal";
 import type { Event } from "@/lib/types";
 
 interface FestivalsProps {
@@ -14,9 +15,9 @@ export function Festivals({ events }: FestivalsProps) {
   return (
     <section className="py-20 bg-[#1e2b1f]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between mb-12">
+        <Reveal className="flex items-end justify-between mb-12">
           <div>
-            <p className="text-[#b9544d] text-sm font-medium tracking-widest uppercase mb-2">
+            <p className="text-[#b9544d] text-sm font-accent font-medium tracking-widest uppercase mb-2">
               Culture & Celebrations
             </p>
             <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white">
@@ -29,12 +30,13 @@ export function Festivals({ events }: FestivalsProps) {
           >
             View All <ArrowRight size={16} />
           </Link>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {events.slice(0, 6).map((event) => (
-            <Link key={event.id} href={`/events/${event.slug}`} className="group">
-              <div className="bg-white/10 hover:bg-white/20 rounded-2xl overflow-hidden transition-colors duration-300">
+          {events.slice(0, 6).map((event, i) => (
+            <Reveal key={event.id} delay={Math.min(i * 80, 320)}>
+            <Link href={`/events/${event.slug}`} className="group block">
+              <div className="bg-white/10 hover:bg-white/20 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1">
                 <div className="relative h-48">
                   <Image
                     src={event.hero_image ?? "/images/placeholder.jpg"}
@@ -69,6 +71,7 @@ export function Festivals({ events }: FestivalsProps) {
                 </div>
               </div>
             </Link>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Clock, Star, Users } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
+import { Reveal } from "@/components/ui/reveal";
 import type { Package } from "@/lib/types";
 
 interface PopularPackagesProps {
@@ -14,9 +15,9 @@ export function PopularPackages({ packages }: PopularPackagesProps) {
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between mb-12">
+        <Reveal className="flex items-end justify-between mb-12">
           <div>
-            <p className="text-[#b9544d] text-sm font-medium tracking-widest uppercase mb-2">
+            <p className="text-[#b9544d] text-sm font-accent font-medium tracking-widest uppercase mb-2">
               Curated Journeys
             </p>
             <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1a3d2b]">
@@ -29,11 +30,12 @@ export function PopularPackages({ packages }: PopularPackagesProps) {
           >
             Browse all <ArrowRight size={16} />
           </Link>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {packages.slice(0, 6).map((pkg) => (
-            <div key={pkg.id} className="group rounded-2xl border border-gray-100 overflow-hidden hover:shadow-xl transition-shadow duration-300">
+          {packages.slice(0, 6).map((pkg, i) => (
+            <Reveal key={pkg.id} delay={Math.min(i * 70, 350)}>
+            <div className="group rounded-2xl border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <div className="relative h-56 overflow-hidden">
                 <Image
                   src={pkg.hero_image ?? "/images/placeholder.jpg"}
@@ -94,6 +96,7 @@ export function PopularPackages({ packages }: PopularPackagesProps) {
                 </div>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
 

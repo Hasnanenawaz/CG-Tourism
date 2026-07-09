@@ -25,7 +25,23 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
-  const { data: { user } } = await supabase.auth.getUser();
+  // Supabase can hang far longer than a normal request budget when the
+  // endpoint is unreachable (e.g. placeholder credentials) — this middleware
+  // runs on nearly every request, so an unbounded await here stalls the
+  // entire site. Cap it and fail open to "no user" on timeout.
+  const AUTH_CHECK_TIMEOUT_MS = 3000;
+  let user = null;
+  try {
+    const { data } = await Promise.race([
+      supabase.auth.getUser(),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("auth check timed out")), AUTH_CHECK_TIMEOUT_MS)
+      ),
+    ]);
+    user = data.user;
+  } catch {
+    user = null;
+  }
 
   const pathname = request.nextUrl.pathname;
 

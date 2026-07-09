@@ -1,4 +1,5 @@
 import { Shield, Tag, Headphones, Lock } from "lucide-react";
+import { Reveal } from "@/components/ui/reveal";
 
 const FEATURES = [
   {
@@ -30,27 +31,27 @@ export function WhyChooseUs() {
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: "url('https://images.unsplash.com/photo-1556648011-e01aca870a81?w=1920&q=80')" }}
       />
-      <div className="absolute inset-0 bg-[#1e2b1f]/90" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#1e2b1f]/80 via-[#1e2b1f]/70 to-[#1e2b1f]/85" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <p className="text-[#b9544d] text-sm font-medium tracking-widest uppercase mb-2">
+        <Reveal className="text-center mb-14">
+          <p className="text-[#b9544d] text-sm font-accent font-medium tracking-widest uppercase mb-2">
             Why Travel With Us
           </p>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white">
             Built for travelers,
             <span className="block italic font-normal text-[#c9756f]">your journey, our promise.</span>
           </h2>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {FEATURES.map((f) => (
-            <div key={f.title} className="text-center">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-white/10 rounded-2xl mb-5">
+          {FEATURES.map((f, i) => (
+            <Reveal key={f.title} delay={i * 100} className="text-center group">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-white/10 rounded-2xl mb-5 transition-all duration-300 group-hover:bg-[#b9544d]/20 group-hover:scale-110">
                 <f.icon size={28} className="text-[#c9756f]" />
               </div>
               <h3 className="text-white font-serif text-lg font-bold mb-2">{f.title}</h3>
               <p className="text-white/60 text-sm leading-relaxed">{f.description}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

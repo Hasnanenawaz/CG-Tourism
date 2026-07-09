@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { Search, MapPin, Wallet, Calendar, Users, Minus, Plus } from "lucide-react";
 import { BUDGET_RANGES, TRAVEL_MONTHS } from "@/lib/constants";
 
@@ -24,14 +25,19 @@ export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-[#1e2b1f] via-[#2d4a35] to-[#16211a]" />
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1602298674761-700e96568f5f?w=1920&q=80'), url('/images/hero/chhattisgarh-hero.jpg')" }}
+      <Image
+        src="https://images.unsplash.com/photo-1602298674761-700e96568f5f?w=1920&q=80"
+        alt="Misty waterfall in a Chhattisgarh forest"
+        fill
+        priority
+        fetchPriority="high"
+        sizes="100vw"
+        className="object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-[#1e2b1f]/75 via-[#1e2b1f]/45 to-[#1e2b1f]/85" />
 
       <div className="relative z-10 text-center px-4 max-w-5xl mx-auto pt-20">
-        <p className="text-[#d99e98] text-sm font-medium tracking-[0.2em] uppercase mb-4 animate-fade-in">
+        <p className="text-[#d99e98] text-sm font-accent font-medium tracking-[0.2em] uppercase mb-4 animate-fade-in">
           Discover the Hidden Gem of India
         </p>
         <h1 className="text-4xl sm:text-5xl lg:text-7xl font-serif text-white font-bold leading-tight mb-6 animate-fade-in-up">
