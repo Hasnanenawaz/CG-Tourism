@@ -34,17 +34,21 @@ export function Hero() {
         sizes="100vw"
         className="object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#1e2b1f]/75 via-[#1e2b1f]/45 to-[#1e2b1f]/85" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#1e2b1f]/80 via-[#1e2b1f]/70 to-[#1e2b1f]/85" />
+      <div
+        className="absolute inset-0"
+        style={{ background: "radial-gradient(60% 50% at 50% 45%, rgba(10,20,13,0.55) 0%, rgba(10,20,13,0) 70%)" }}
+      />
 
       <div className="relative z-10 text-center px-4 max-w-5xl mx-auto pt-20">
-        <p className="text-[#d99e98] text-sm font-accent font-medium tracking-[0.2em] uppercase mb-4 animate-fade-in">
+        <p className="text-[#e8a9a3] text-sm font-accent font-medium tracking-[0.2em] uppercase mb-4 animate-fade-in drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
           Discover the Hidden Gem of India
         </p>
-        <h1 className="text-4xl sm:text-5xl lg:text-7xl font-serif text-white font-bold leading-tight mb-6 animate-fade-in-up">
+        <h1 className="text-4xl sm:text-5xl lg:text-7xl font-serif text-white font-bold leading-tight mb-6 animate-fade-in-up drop-shadow-[0_3px_10px_rgba(0,0,0,0.85)]">
           Waterfalls the world
-          <span className="block italic font-normal text-[#c9756f]">hasn&apos;t discovered yet.</span>
+          <span className="block italic font-normal text-[#d98b84]">hasn&apos;t discovered yet.</span>
         </h1>
-        <p className="text-white/80 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in-up">
+        <p className="text-white/95 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in-up drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
           Editorial guides, verified stays, and an AI-powered planner for the wildest, oldest, and most cinematic corner of central India.
         </p>
 
@@ -120,7 +124,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="mt-10 flex items-center justify-center gap-8 text-white/70 text-sm">
+        <div className="mt-10 flex items-center justify-center gap-8 text-white/90 text-sm drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
           <div className="text-center">
             <div className="text-2xl font-serif font-bold text-[#c9756f]">15+</div>
             <div>Destinations</div>
