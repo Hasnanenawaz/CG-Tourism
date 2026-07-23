@@ -1,29 +1,29 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, Outfit } from "next/font/google";
+import { Fraunces, Work_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { FloatingPlanner } from "@/components/ai-planner/floating-planner";
 
-const playfair = Playfair_Display({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-playfair",
+  variable: "--font-display",
   display: "swap",
 });
 
-const inter = Inter({
+const workSans = Work_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-inter",
+  variable: "--font-body",
   display: "swap",
 });
 
-const outfit = Outfit({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-outfit",
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -53,8 +53,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`h-full ${playfair.variable} ${inter.variable} ${outfit.variable}`}>
-      <body className="min-h-full flex flex-col antialiased">
+    <html lang="en" className={`h-full ${fraunces.variable} ${workSans.variable} ${plexMono.variable}`}>
+      <body className="min-h-full flex flex-col antialiased bg-paper">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

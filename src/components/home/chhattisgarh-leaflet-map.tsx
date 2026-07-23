@@ -23,7 +23,7 @@ export function ChhattisgarhLeafletMap({ activeDistrict, onSelect }: Props) {
       bounds={STATE_BOUNDS}
       scrollWheelZoom={false}
       className="w-full h-full"
-      style={{ background: "#faf8f3" }}
+      style={{ background: "#f1e9d8" }}
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
@@ -40,7 +40,7 @@ export function ChhattisgarhLeafletMap({ activeDistrict, onSelect }: Props) {
             pathOptions={{
               color: "#ffffff",
               weight: 2,
-              fillColor: isActive ? "#b9544d" : "#1e2b1f",
+              fillColor: isActive ? "#c1502e" : "#2f4a34",
               fillOpacity: isActive ? 1 : hasDestinations ? 0.9 : 0.3,
             }}
             eventHandlers={{ click: () => onSelect(district) }}

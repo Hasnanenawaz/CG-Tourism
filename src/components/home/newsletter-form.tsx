@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Send } from "lucide-react";
+import { Eyebrow } from "@/components/ui/eyebrow";
 
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -34,20 +35,18 @@ export function NewsletterForm() {
   };
 
   return (
-    <section className="py-20 bg-[#faf8f3]">
+    <section className="py-20 bg-paper-dim">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p className="text-[#b9544d] text-sm font-medium tracking-widest uppercase mb-2">
-          Stay Connected
-        </p>
-        <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1a3d2b] mb-4">
+        <Eyebrow tone="light" className="justify-center mb-2">Stay connected</Eyebrow>
+        <h2 className="text-3xl sm:text-4xl font-serif font-semibold text-sal mb-4">
           Become a Chhattisgarh Explorer
         </h2>
-        <p className="text-gray-500 mb-8 leading-relaxed">
+        <p className="text-charcoal/60 mb-8 leading-relaxed">
           Get curated travel guides, hidden gem discoveries, festival alerts, and exclusive package deals delivered to your inbox.
         </p>
 
         {status === "success" ? (
-          <div className="bg-green-50 border border-green-200 rounded-2xl p-6 text-green-700">
+          <div className="bg-sal/10 border border-sal/30 p-6 text-sal">
             {message}
           </div>
         ) : (
@@ -57,7 +56,7 @@ export function NewsletterForm() {
               placeholder="Your Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="flex-1 px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a3d2b]"
+              className="flex-1 px-4 py-3 rounded-sm border border-ink/15 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-rust"
             />
             <input
               type="email"
@@ -65,12 +64,12 @@ export function NewsletterForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="flex-1 px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a3d2b]"
+              className="flex-1 px-4 py-3 rounded-sm border border-ink/15 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-rust"
             />
             <button
               type="submit"
               disabled={status === "loading"}
-              className="flex items-center justify-center gap-2 bg-[#1a3d2b] text-white px-6 py-3 rounded-xl font-medium hover:bg-[#2d6a47] transition-colors disabled:opacity-70"
+              className="flex items-center justify-center gap-2 bg-ink text-paper px-6 py-3 rounded-sm font-medium hover:bg-sal transition-colors disabled:opacity-70"
             >
               <Send size={16} />
               {status === "loading" ? "Subscribing..." : "Subscribe"}
@@ -79,7 +78,7 @@ export function NewsletterForm() {
         )}
 
         {status === "error" && (
-          <p className="mt-3 text-red-500 text-sm">{message}</p>
+          <p className="mt-3 text-rust-dark text-sm">{message}</p>
         )}
       </div>
     </section>

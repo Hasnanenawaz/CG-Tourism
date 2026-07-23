@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowRight, Clock, User } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 import { Reveal } from "@/components/ui/reveal";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import type { Blog } from "@/lib/types";
 
 interface FeaturedBlogsProps {
@@ -17,17 +18,15 @@ export function FeaturedBlogs({ blogs }: FeaturedBlogsProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="flex items-end justify-between mb-12">
           <div>
-            <p className="text-[#b9544d] text-sm font-accent font-medium tracking-widest uppercase mb-2">
-              Travel Stories
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1a3d2b]">
+            <Eyebrow tone="light" className="mb-2">Travel stories</Eyebrow>
+            <h2 className="text-3xl sm:text-4xl font-serif font-semibold text-sal">
               Travel stories,
               <span className="block italic font-normal">told slowly.</span>
             </h2>
           </div>
           <Link
             href="/blog"
-            className="hidden sm:flex items-center gap-2 text-sm font-medium text-[#1a3d2b] hover:text-[#b9544d] transition-colors"
+            className="hidden sm:flex items-center gap-2 text-sm font-medium text-sal hover:text-rust transition-colors"
           >
             All Articles <ArrowRight size={16} />
           </Link>
@@ -40,7 +39,7 @@ export function FeaturedBlogs({ blogs }: FeaturedBlogsProps) {
               href={`/blog/${blog.slug}`}
               className="group block"
             >
-              <div className="relative h-52 sm:h-60 rounded-2xl overflow-hidden mb-4">
+              <div className="relative h-52 sm:h-60 overflow-hidden mb-4 border border-ink/10">
                 <Image
                   src={blog.hero_image ?? "/images/placeholder.jpg"}
                   alt={blog.title}
@@ -50,17 +49,17 @@ export function FeaturedBlogs({ blogs }: FeaturedBlogsProps) {
                 />
                 {blog.category && (
                   <div className="absolute top-3 left-3">
-                    <span className="bg-white/90 text-[#1a3d2b] text-xs font-medium px-3 py-1 rounded-full">
+                    <span className="bg-paper/95 text-sal text-xs font-mono font-medium px-3 py-1 rounded-sm">
                       {blog.category.name}
                     </span>
                   </div>
                 )}
               </div>
-              <h3 className="font-serif text-lg font-bold text-[#1a3d2b] mb-2 group-hover:text-[#b9544d] transition-colors line-clamp-2">
+              <h3 className="font-serif text-lg font-semibold text-sal mb-2 group-hover:text-rust transition-colors line-clamp-2">
                 {blog.title}
               </h3>
-              <p className="text-gray-500 text-sm mb-3 line-clamp-2">{blog.excerpt}</p>
-              <div className="flex items-center gap-4 text-xs text-gray-400">
+              <p className="text-charcoal/50 text-sm mb-3 line-clamp-2">{blog.excerpt}</p>
+              <div className="flex items-center gap-4 text-xs font-mono text-charcoal/40">
                 <span className="flex items-center gap-1"><User size={12} /> {blog.author_name}</span>
                 {blog.reading_time && (
                   <span className="flex items-center gap-1"><Clock size={12} /> {blog.reading_time} min read</span>

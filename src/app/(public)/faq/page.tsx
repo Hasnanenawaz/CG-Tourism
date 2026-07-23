@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { ChevronDown } from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqJsonLd } from "@/lib/seo";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "FAQ - Chhattisgarh Travel Questions Answered",
@@ -23,26 +25,27 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={faqJsonLd(FAQS)} />
-      <div className="min-h-screen pt-20">
-        <section className="bg-[#1a3d2b] pt-16 pb-12">
+      <div className="min-h-screen pt-20 bg-paper">
+        <section className="bg-sal pt-16 pb-12">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <h1 className="text-4xl sm:text-5xl font-serif font-bold text-white mb-3">Frequently Asked Questions</h1>
-            <p className="text-white/70 text-lg">Everything you need to know before visiting Chhattisgarh.</p>
+            <Eyebrow className="mb-4">Help &amp; answers</Eyebrow>
+            <h1 className="text-4xl sm:text-5xl font-serif font-semibold text-paper mb-3">Frequently Asked Questions</h1>
+            <p className="text-paper/70 text-lg">Everything you need to know before visiting Chhattisgarh.</p>
           </div>
         </section>
 
         <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="space-y-3">
+          <Reveal className="space-y-3">
             {FAQS.map((faq, i) => (
-              <details key={i} className="border border-gray-100 rounded-2xl overflow-hidden group bg-white">
+              <details key={i} className="border border-ink/10 overflow-hidden group bg-white">
                 <summary className="flex items-center justify-between p-5 cursor-pointer list-none">
-                  <span className="font-serif text-[#1a3d2b] font-semibold pr-4">{faq.question}</span>
-                  <ChevronDown size={18} className="text-gray-400 group-open:rotate-180 transition-transform shrink-0" />
+                  <span className="font-serif text-sal font-semibold pr-4">{faq.question}</span>
+                  <ChevronDown size={18} className="text-charcoal/40 group-open:rotate-180 transition-transform shrink-0" />
                 </summary>
-                <div className="px-5 pb-5 text-gray-600 leading-relaxed">{faq.answer}</div>
+                <div className="px-5 pb-5 text-charcoal/70 leading-relaxed">{faq.answer}</div>
               </details>
             ))}
-          </div>
+          </Reveal>
         </section>
       </div>
     </>

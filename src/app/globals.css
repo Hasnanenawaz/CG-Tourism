@@ -1,38 +1,57 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), sans-serif;
-  --font-serif: var(--font-playfair), serif;
-  --font-accent: var(--font-outfit), sans-serif;
-}
+  --font-sans: var(--font-body), sans-serif;
+  --font-serif: var(--font-display), serif;
+  --font-accent: var(--font-display), serif;
+  --font-mono: var(--font-mono), monospace;
 
-:root {
-  --color-forest: #1a3d2b;
-  --color-forest-light: #2d6a47;
-  --color-forest-deep: #1e2b1f;
-  --color-earth: #8b6914;
-  --color-amber: #d4a017;
-  --color-coral: #b9544d;
-  --color-coral-dark: #9c433d;
-  --color-cream: #faf8f3;
-  --color-warm-white: #f9f6ee;
-  --color-charcoal: #1c1c1e;
+  /* Field Dispatch palette — laterite soil, bell-metal, sal forest, ledger paper */
+  --color-ink: #14120f;
+  --color-ink-soft: #211d17;
+  --color-paper: #f1e9d8;
+  --color-paper-dim: #e7dcc5;
+  --color-rust: #c1502e;
+  --color-rust-dark: #9a3e23;
+  --color-rust-light: #d97a52;
+  --color-brass: #b08d3e;
+  --color-brass-light: #d4b366;
+  --color-sal: #2f4a34;
+  --color-sal-light: #3f6349;
+  --color-indigo-dye: #3a4a6b;
+  --color-charcoal: #201c16;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 body {
   font-family: var(--font-sans);
   color: var(--color-charcoal);
-  background: #ffffff;
+  background: var(--color-paper);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rust);
+  outline-offset: 2px;
 }
 
 @keyframes fadeInUp {
@@ -67,15 +86,24 @@ h1, h2, h3, h4, h5, h6 {
   overflow: hidden;
 }
 
+/* Dotted rule — a woven-in nod to Gond dot/dash linework, used as section dividers */
+.rule-dotted {
+  background-image: radial-gradient(circle, currentColor 1px, transparent 1.4px);
+  background-size: 7px 100%;
+  background-repeat: repeat-x;
+  height: 1px;
+}
+
 .leaflet-tooltip.district-tooltip {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(241, 233, 216, 0.95);
   border: none;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
-  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 2px;
   padding: 2px 8px;
   font-size: 11px;
   font-weight: 600;
-  color: #1a3d2b;
+  color: #14120f;
+  font-family: var(--font-sans);
 }
 .leaflet-tooltip.district-tooltip::before {
   display: none;
@@ -86,9 +114,9 @@ h1, h2, h3, h4, h5, h6 {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--color-paper-dim);
 }
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: var(--color-brass);
   border-radius: 3px;
 }

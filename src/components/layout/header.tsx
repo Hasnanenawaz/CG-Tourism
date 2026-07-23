@@ -7,6 +7,7 @@ import { Menu, X, Search, User } from "lucide-react";
 import { NAV_LINKS } from "@/data/navigation";
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
+import { SalMotif } from "@/components/ui/sal-motif";
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -24,14 +25,19 @@ export function Header() {
 
   const headerBg = isHomepage && !isScrolled
     ? "bg-transparent"
-    : "bg-[#1a3d2b] shadow-lg";
+    : "bg-ink shadow-lg";
 
   return (
     <header className={cn("fixed top-0 left-0 right-0 z-50 transition-all duration-300", headerBg)}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="text-white font-serif text-xl lg:text-2xl font-bold tracking-tight">
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <SalMotif
+              className="h-7 w-6 text-brass-light transition-transform group-hover:-translate-y-0.5"
+              dotColor="currentColor"
+              strokeColor="currentColor"
+            />
+            <span className="text-paper font-serif text-xl lg:text-2xl font-semibold tracking-tight">
               CG Travel
             </span>
           </Link>
@@ -42,8 +48,8 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-[#c9756f]",
-                  pathname === link.href ? "text-[#c9756f]" : "text-white/90"
+                  "text-sm font-medium transition-colors hover:text-rust-light",
+                  pathname === link.href ? "text-rust-light" : "text-paper/90"
                 )}
               >
                 {link.label}
@@ -52,13 +58,13 @@ export function Header() {
           </nav>
 
           <div className="hidden lg:flex items-center gap-4">
-            <Link href="/search" className="text-white/80 hover:text-white transition-colors">
+            <Link href="/search" className="text-paper/80 hover:text-paper transition-colors">
               <Search size={20} />
             </Link>
             {user ? (
               <Link
                 href="/dashboard"
-                className="flex items-center gap-2 text-sm font-medium text-white/90 hover:text-white transition-colors"
+                className="flex items-center gap-2 text-sm font-medium text-paper/90 hover:text-paper transition-colors"
               >
                 <User size={20} />
                 Dashboard
@@ -67,13 +73,13 @@ export function Header() {
               <>
                 <Link
                   href="/auth/login"
-                  className="text-sm font-medium text-white/90 hover:text-white transition-colors"
+                  className="text-sm font-medium text-paper/90 hover:text-paper transition-colors"
                 >
                   Sign in
                 </Link>
                 <Link
                   href="/auth/register"
-                  className="px-5 py-2 bg-[#b9544d] text-white text-sm font-semibold rounded-full hover:bg-[#9c433d] transition-colors"
+                  className="px-5 py-2 bg-rust text-paper text-sm font-semibold rounded-sm hover:bg-rust-dark transition-colors"
                 >
                   Join
                 </Link>
@@ -82,7 +88,7 @@ export function Header() {
           </div>
 
           <button
-            className="lg:hidden text-white"
+            className="lg:hidden text-paper"
             onClick={() => setIsMobileOpen(!isMobileOpen)}
             aria-label="Toggle menu"
           >
@@ -92,29 +98,29 @@ export function Header() {
       </div>
 
       {isMobileOpen && (
-        <div className="lg:hidden bg-[#1a3d2b] border-t border-white/10">
+        <div className="lg:hidden bg-ink border-t border-paper/10">
           <nav className="px-4 py-4 space-y-1">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="block px-3 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-md transition-colors"
+                className="block px-3 py-2 text-paper/90 hover:text-paper hover:bg-paper/10 rounded-sm transition-colors"
                 onClick={() => setIsMobileOpen(false)}
               >
                 {link.label}
               </Link>
             ))}
-            <div className="pt-2 border-t border-white/10">
+            <div className="pt-2 border-t border-paper/10">
               {user ? (
-                <Link href="/dashboard" className="block px-3 py-2 text-white/90 hover:text-white" onClick={() => setIsMobileOpen(false)}>
+                <Link href="/dashboard" className="block px-3 py-2 text-paper/90 hover:text-paper" onClick={() => setIsMobileOpen(false)}>
                   Dashboard
                 </Link>
               ) : (
                 <>
-                  <Link href="/auth/login" className="block px-3 py-2 text-white/90 hover:text-white" onClick={() => setIsMobileOpen(false)}>
+                  <Link href="/auth/login" className="block px-3 py-2 text-paper/90 hover:text-paper" onClick={() => setIsMobileOpen(false)}>
                     Sign in
                   </Link>
-                  <Link href="/auth/register" className="block px-3 py-2 text-[#c9756f] font-medium" onClick={() => setIsMobileOpen(false)}>
+                  <Link href="/auth/register" className="block px-3 py-2 text-rust-light font-medium" onClick={() => setIsMobileOpen(false)}>
                     Join
                   </Link>
                 </>

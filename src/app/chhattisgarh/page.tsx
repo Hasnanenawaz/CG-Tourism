@@ -6,6 +6,10 @@ import { getAllDestinations } from "@/lib/queries/destinations";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { SITE_URL } from "@/lib/constants";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { Reveal } from "@/components/ui/reveal";
+import { SalMotif } from "@/components/ui/sal-motif";
+import { DEMO_DESTINATIONS } from "@/data/demo-content";
 
 export const revalidate = 86400;
 
@@ -16,7 +20,8 @@ export const metadata: Metadata = {
 };
 
 export default async function ChhattisgarPage() {
-  const destinations = await getAllDestinations();
+  const data = await getAllDestinations();
+  const destinations = data.length ? data : DEMO_DESTINATIONS;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -30,13 +35,15 @@ export default async function ChhattisgarPage() {
     <>
       <JsonLd data={jsonLd} />
       <div className="min-h-screen pt-20">
-        <section className="bg-[#1a3d2b] pt-16 pb-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="relative overflow-hidden bg-sal pt-16 pb-12">
+          <SalMotif className="pointer-events-none absolute -right-10 bottom-0 h-72 w-56 text-paper/[0.05]" />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Breadcrumbs items={[{ label: "Destinations" }]} />
-            <h1 className="text-4xl sm:text-5xl font-serif font-bold text-white mt-6 mb-3">
+            <Eyebrow className="mt-6 mb-2">Field-mapped &amp; verified</Eyebrow>
+            <h1 className="text-4xl sm:text-5xl font-serif font-semibold text-paper mb-3">
               Explore Chhattisgarh
             </h1>
-            <p className="text-white/70 text-lg max-w-2xl">
+            <p className="text-paper/70 text-lg max-w-2xl">
               From ancient tribal heartlands to pristine waterfalls, discover the diverse landscapes and cultures of Chhattisgarh.
             </p>
           </div>
@@ -46,40 +53,42 @@ export default async function ChhattisgarPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {destinations.length === 0 ? (
               <div className="text-center py-20">
-                <p className="text-gray-400">Destinations coming soon. Check back after setting up Supabase.</p>
+                <p className="text-charcoal/50">Destinations coming soon. Check back after setting up Supabase.</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {destinations.map((dest) => (
-                  <Link key={dest.id} href={`/chhattisgarh/${dest.slug}`} className="group">
-                    <div className="rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300">
-                      <div className="relative h-52 overflow-hidden">
-                        <Image
-                          src={dest.hero_image ?? "/images/placeholder.jpg"}
-                          alt={dest.name}
-                          fill
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        />
-                        {dest.is_featured && (
-                          <div className="absolute top-3 left-3">
-                            <span className="bg-[#d4a017] text-white text-xs font-medium px-3 py-1 rounded-full">Featured</span>
-                          </div>
-                        )}
-                      </div>
-                      <div className="p-4">
-                        <div className="flex items-center gap-1 text-gray-400 text-xs mb-1">
-                          <MapPin size={12} />
-                          {dest.district}
+                {destinations.map((dest, i) => (
+                  <Reveal key={dest.id} delay={Math.min(i * 60, 300)}>
+                    <Link href={`/chhattisgarh/${dest.slug}`} className="group block">
+                      <div className="border border-ink/10 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div className="relative h-52 overflow-hidden">
+                          <Image
+                            src={dest.hero_image ?? "/images/placeholder.jpg"}
+                            alt={dest.name}
+                            fill
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          />
+                          {dest.is_featured && (
+                            <div className="absolute top-3 left-3">
+                              <span className="bg-brass text-ink text-xs font-mono font-medium px-3 py-1 rounded-sm">Featured</span>
+                            </div>
+                          )}
                         </div>
-                        <h2 className="font-serif text-lg font-bold text-[#1a3d2b] mb-1">{dest.name}</h2>
-                        {dest.tagline && <p className="text-gray-500 text-sm line-clamp-2">{dest.tagline}</p>}
-                        <span className="mt-2 inline-flex items-center gap-1 text-[#d4a017] text-xs font-medium">
-                          Explore <ArrowRight size={12} />
-                        </span>
+                        <div className="p-4">
+                          <div className="flex items-center gap-1 text-charcoal/50 text-xs font-mono uppercase tracking-wide mb-1">
+                            <MapPin size={12} />
+                            {dest.district}
+                          </div>
+                          <h2 className="font-serif text-lg font-semibold text-sal mb-1">{dest.name}</h2>
+                          {dest.tagline && <p className="text-charcoal/60 text-sm line-clamp-2">{dest.tagline}</p>}
+                          <span className="mt-2 inline-flex items-center gap-1 text-rust text-xs font-medium">
+                            Explore <ArrowRight size={12} />
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  </Link>
+                    </Link>
+                  </Reveal>
                 ))}
               </div>
             )}

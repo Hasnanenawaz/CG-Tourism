@@ -6,15 +6,15 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen pt-20">
-      <section className="bg-[#1a3d2b] pt-16 pb-12">
+    <div className="min-h-screen pt-20 bg-paper">
+      <section className="bg-sal pt-16 pb-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h1 className="text-4xl font-serif font-bold text-white">Terms of Service</h1>
+          <h1 className="text-4xl font-serif font-semibold text-paper">Terms of Service</h1>
         </div>
       </section>
       <section className="py-12 max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-[#1a3d2b]">
-          <p className="text-gray-400 text-sm">Last updated: {new Date().toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })}</p>
+        <div className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-headings:text-sal prose-p:text-charcoal/80 prose-a:text-rust">
+          <p className="text-charcoal/40 text-sm font-mono">Last updated: {new Date().toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })}</p>
           <h2>Acceptance of Terms</h2>
           <p>By using CG Travel, you agree to these Terms of Service. If you disagree, please do not use our platform.</p>
           <h2>Use of Services</h2>
